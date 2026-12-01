@@ -16,11 +16,12 @@ function PaginaLogin() {
 
   const entrar = () => {
     try {
-      if (!formLogin.email || formLogin.senha) {
+      if (!formLogin.email || !formLogin.senha) {
         throw new Error("preencha todos os campos");
       }
 
       loginUsuario(formLogin);
+      console.log(formLogin);
       navigate("/");
     } catch (error) {
       toast.error(error.message);
@@ -51,6 +52,6 @@ function PaginaLogin() {
       </span>
     </Principal>
   );
-}
+};
 
 export default PaginaLogin;

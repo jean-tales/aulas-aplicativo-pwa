@@ -1,56 +1,53 @@
-import Paginainicial from './paginas/Paginainicial/Paginainicial';
-import PaginaListaProdutos from './paginas/PaginaListaProdutos/PaginaListaProdutos';
-import PaginaListaTarefas from './paginas/PaginaListaTarefas/PaginaListaTarefas';
-import PaginaCadastroCliente from './paginas/PaginaCadastroCliente/PaginaCadastroCliente';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import PaginaListaClientes from './paginas/PaginaListaClientes/PaginaListaClientes';
-import PaginaCadastroUsuario from './paginas/PaginaCadastroUsuario/PaginaCadastroUsuario';
-import PaginaLogin from './paginas/PaginaLogin/PaginaLogin';
-import ValidarAutenticacao from './ValidarAutenticacao';
+import Paginainicial from "./paginas/Paginainicial/Paginainicial";
+import PaginaListaProdutos from "./paginas/PaginaListaProdutos/PaginaListaProdutos";
+import PaginaListaTarefas from "./paginas/PaginaListaTarefas/PaginaListaTarefas";
+import PaginaCadastroCliente from "./paginas/PaginaCadastroCliente/PaginaCadastroCliente";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import PaginaListaClientes from "./paginas/PaginaListaClientes/PaginaListaClientes";
+import PaginaCadastroUsuario from "./paginas/PaginaCadastroUsuario/PaginaCadastroUsuario";
+import PaginaLogin from "./paginas/PaginaLogin/PaginaLogin";
+import ValidarAutenticacao from "./ValidarAutenticacao";
 
 const roteador = createBrowserRouter([
+  {
+    path: "login",
+    element: <PaginaLogin />,
+  },
+  {
+    path: "cadastro-usuario",
+    element: <PaginaCadastroUsuario />,
+  },
 
-
-   {
-   path: 'login',
-   element: <PaginaLogin />,
- },
- {
-   path: 'cadastro-usuario',
-   element: <PaginaCadastroUsuario />,
- },
- 
-
-{
-   path: "",
-   element: <ValidarAutenticacao />,
-   children: [{
-   path: '',
-   element: <Paginainicial />,
- },
- {
-    path: 'lista-produtos',
-    element: <PaginaListaProdutos />,
- },
- {
-    path: 'lista-tarefas',
-    element: <PaginaListaTarefas />,
- },
- {
-    path: 'cadastro-cliente/:id?',
-    element: <PaginaCadastroCliente/>,
- },
- {
-    path: 'lista-clientes',
-    element: <PaginaListaClientes/>,
- },]
-}
-
+  {
+    path: "",
+    element: <ValidarAutenticacao />,
+    children: [
+      {
+        path: "",
+        element: <Paginainicial />,
+      },
+      {
+        path: "lista-produtos",
+        element: <PaginaListaProdutos />,
+      },
+      {
+        path: "lista-tarefas",
+        element: <PaginaListaTarefas />,
+      },
+      {
+        path: "cadastro-cliente/:id?",
+        element: <PaginaCadastroCliente />,
+      },
+      {
+        path: "lista-clientes",
+        element: <PaginaListaClientes />,
+      },
+    ]
+  }
 ]);
 
-
-function Roteador(){
-    return  <RouterProvider router={roteador} />;
+function Roteador() {
+  return <RouterProvider router={roteador} />;
 }
 
 export default Roteador;
